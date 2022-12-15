@@ -1,7 +1,5 @@
 # Design document for the app "CodeGenie"
 
-# CONCEPT
-
 ## Introduction:
 
 It is an app that allow users to design full apps using GPT. The process still involve the user; it's more of a tool that help devs go on the right path while still generating and improving code.
