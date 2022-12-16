@@ -32,6 +32,9 @@ CodeGenie will be written with clean and modern best practices. It will follow T
 
 It will use React, Next, Tailwind with a modern flat design and many animated transitions, SignalR for real-time updated across team projects.
 
+### VSCode Extension:
+CodeGenie will also have a VSCode extension to integrate it directly into the IDE. This will allow it to see and interact with the file structure, see opened files, open and add new files, and run console commands directly inside VSCode.
+
 ### Backend:
 
 It will follow the clean architecture principle, use .Net 7, Entity Framework and SignalR.
