@@ -1,4 +1,4 @@
-#Global tasks
+# Global tasks
 
 1. Set up your [[development environment]]. You will need to install the necessary software, such as a code editor (e.g., Visual Studio Code), a version control system (e.g., Git), and any necessary dependencies (e.g., Node.js, .NET 7).
 
