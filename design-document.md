@@ -21,6 +21,7 @@ For each unit test, CodeGenie will generate code and check that they pass the co
 The user can modify the code and validate it.
 
 The app components (unit tests with the corresponding code) will be arranged hierarchically.
+More on this will be pu in the [[Hierarchical structure]] page.
 This will allow to optimize the context window for GPT; the children components will see have the parent as context when running code generation and inversely.
 
 
