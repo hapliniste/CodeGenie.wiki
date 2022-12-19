@@ -49,15 +49,15 @@ It will likely be the entry point for many users that will want a no friction de
 
 ### API
 
-The above sections use mostly the same APIs, they just manage the context differently and have a different UI.
-The API available can be summarized as:
-textUnpack (expand and complete a component definition)
-textPack (summarize a component definition)
-textAsk (ask any question about a component definition)
-textMakeUserStories (directly prompted in the right way)
-codeMakeTests (use the user stories to create tests)
-codeMake (transform component definition to code using the tests as a reference)
-textChat (chat freely and ask anything)
+* The above sections use mostly the same APIs, they just manage the context differently and have a different UI.
+* The API available can be summarized as:
+* textUnpack (expand and complete a component definition)
+* textPack (summarize a component definition)
+* textAsk (ask any question about a component definition)
+* textMakeUserStories (directly prompted in the right way)
+* codeMakeTests (use the user stories to create tests)
+* codeMake (transform component definition to code using the tests as a reference)
+* textChat (chat freely and ask anything)
 
 These are just guidelines for now.
 
