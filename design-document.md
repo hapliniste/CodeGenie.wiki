@@ -49,8 +49,9 @@ It will likely be the entry point for many users that will want a no friction de
 
 ### API
 
-* The above sections use mostly the same APIs, they just manage the context differently and have a different UI.
-* The API available can be summarized as:
+The above sections use mostly the same APIs, they just manage the context differently and have a different UI.
+The API available can be summarized as:
+
 * textUnpack (expand and complete a component definition)
 * textPack (summarize a component definition)
 * textAsk (ask any question about a component definition)
