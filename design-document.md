@@ -60,6 +60,8 @@ It will likely be the entry point for many users that will want a no friction de
 The above sections use mostly the same APIs, they just manage the context differently and have a different UI.
 The API available can be summarized as:
 
+OLD : 
+```
 * textUnpack (expand and complete a component definition)
 * textPack (summarize a component definition)
 * textAsk (ask any question about a component definition)
@@ -67,6 +69,17 @@ The API available can be summarized as:
 * codeMakeTests (use the user stories to create tests)
 * codeMake (transform component definition to code using the tests as a reference)
 * textChat (chat freely and ask anything)
+```
+
+LATEST : 
+```
+* USER STORIES GENERATION
+* TESTS CASES GENERATION
+* TESTS CODE GENERATION
+* CODE GENERATION
+* SEARCH EMBEDDINGS
+```
+All the generation endpoint will also have a "re-generation" / update mode when we give them the end content (like giving the code when generating code) and will update it with regard to the new US, test,...
 
 These are just guidelines for now.
 
