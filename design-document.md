@@ -90,19 +90,19 @@ CodeGenie will be written with clean and modern best practices. It will follow T
 
 ### Frontend:
 
-It will use React, Next, Tailwind with a modern flat design and many animated transitions, SignalR for real-time updated across team projects.
+It will use React, Nextjs, Styled-components with a modern flat design and many animated transitions, Socket.IO and Supabase real-time updates for real-time updates across team projects.
 
 ### VSCode Extension:
 CodeGenie will also have a VSCode extension to integrate it directly into the IDE. This will allow it to see and interact with the file structure, see opened files, open and add new files, and run console commands directly inside VSCode.
 
 ### Backend:
 
-It will follow the clean architecture principle, use .Net 7, Entity Framework and SignalR.
+It will be a Nodejs, Express, Socket.IO and Supabase as a database
 
 ### Database:
 
-It will be a PostGreSQL database hosted on a docker container.
+It will be a PostGreSQL database via Supabase.
 
 ### Infrastructure:
 
-The app will be based on micro-services. Each micro-service will run in a separate docker container to be easily hosted and manager.
+The app will first be hosted on Vercel and Supabase, but once it hit production it will be moved to a custom docker container and a dedicated Supabase instance.
