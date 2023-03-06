@@ -24,6 +24,8 @@ The app components (unit tests with the corresponding code) will be arranged hie
 More on this will be pu in the [[Hierarchical structure]] page.
 This will allow to optimize the context window for GPT; the children components will see have the parent as context when running code generation and inversely.
 
+All this generation of files is based on [[Prompts]].
+
 ## What it provides
 
 CodeGenie will provide tools to conceptualise and code our apps.
