@@ -4,12 +4,25 @@ This document outlines the tables and relationships used in the CodeGenie applic
 ## Tables
 ```
 1. Users
-Stores user information.
+Stores information about registered users and their profiles.
 Columns:
-id (UUID, primary key): Unique identifier for the user.
-name (text): Name of the user.
-email (text): Email address of the user.
-created_at (timestamp): Timestamp of when the user account was created.
+- id (UUID, primary key): Unique identifier for the user.
+- email (text, unique): The user's email address.
+- password_hash (text): The hashed password for the user.
+- created_at (timestamp): Timestamp of when the user account was created.
+- updated_at (timestamp): Timestamp of the last update on the user account.
+
+Profiles:
+- id (UUID, primary key, references auth.users): Unique identifier for the profile, same as the user's id.
+- updated_at (timestamp with time zone): Timestamp of the last update on the profile.
+- username (text, unique): The user's chosen username.
+- full_name (text): The user's full name.
+- avatar_url (text): URL of the user's avatar image.
+- website (text): The user's personal website or portfolio URL.
+
+Constraints:
+- username_length: Ensures that the username is at least 3 characters long.
+
 2. Projects
 Stores information about projects created by users.
 Columns:
