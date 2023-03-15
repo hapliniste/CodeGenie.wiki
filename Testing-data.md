@@ -1,3 +1,27 @@
+## How to import the testing data
+
+3. **Import or Create Sample Data**
+   1. Prepare sample data for each table in a CSV or JSON format.
+      - For each table in your schema, create a CSV or JSON file containing sample data.
+      - Ensure that the data adheres to the constraints and data types defined in your schema.
+      - Include multiple records to test the functionality of your application.
+
+   2. Import sample data into the tables using the Supabase dashboard.
+      - Log in to your Supabase dashboard and navigate to your project.
+      - Select the 'Table Editor' tab from the left sidebar.
+      - For each table, click on the 'Import/Export' button located in the top-right corner.
+      - Choose 'Import from .csv' or 'Import from .json' depending on your data format.
+      - Select the corresponding data file from your computer and click 'Import Data'.
+      - Repeat this process for each table in your schema.
+
+   3. Verify that the data has been imported correctly.
+      - After importing the sample data, browse each table using the 'Table Editor' in the Supabase dashboard.
+      - Check if the records have been imported correctly and match the original data files.
+      - Ensure that any relationships between tables have been maintained during the import process.
+      - If any issues are encountered, fix the sample data files and re-import them as needed.
+
+## Testing data
+
 ``` json
 {
     "users": [
