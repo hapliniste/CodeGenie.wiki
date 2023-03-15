@@ -51,3 +51,19 @@ content (text): The code snippet content.
 test_case_id (UUID, foreign key): The test case associated with the code snippet.
 created_at (timestamp): Timestamp of when the code snippet was created.
 ```
+
+## Relationships
+```
+Users to Projects: One-to-many
+A user can have multiple projects, but each project is created by a single user.
+Projects to App Components: One-to-many
+A project can have multiple app components, but each app component belongs to a single project.
+App Components to User Stories: One-to-many
+An app component can have multiple user stories, but each user story belongs to a single app component.
+User Stories to Test Cases: One-to-many
+A user story can have multiple test cases, but each test case belongs to a single user story.
+Test Cases to Code: One-to-one
+A test case is associated with a single code snippet, and each code snippet belongs to a single test case.
+App Components Hierarchy: Self-referencing
+An app component can have one parent component and multiple child components. This allows for the creation of a hierarchical structure within the project.
+```
