@@ -1,6 +1,6 @@
 # Development Plan for CodeGenie
 
-1. **Database Schema Design**
+1. [Done] **Database Schema Design**
    - Analyze the requirements and features of the application.
    - Identify the necessary tables and their relationships.
    - Define the columns, data types, and constraints for each table.
