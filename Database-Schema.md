@@ -2,6 +2,7 @@
 This document outlines the tables and relationships used in the CodeGenie application.
 
 ## Tables
+```
 1. Users
 Stores user information.
 Columns:
@@ -49,3 +50,4 @@ id (UUID, primary key): Unique identifier for the code snippet.
 content (text): The code snippet content.
 test_case_id (UUID, foreign key): The test case associated with the code snippet.
 created_at (timestamp): Timestamp of when the code snippet was created.
+```
