@@ -31,7 +31,7 @@ All this generation of files is based on [[Prompts]].
 CodeGenie will provide tools to conceptualise and code our apps.
 It's separated in 2 user-facing products: The web frontend and the VSCode extension.
 
-### Web frontend
+### [[Web frontend]]
 
 It is used to create new projects and be guided in how to implement them. This is the main tool used by end users and everything can be done in it (project management, conceptualisation, code, refactor).
 GPT is integrated in it in 3 ways:
