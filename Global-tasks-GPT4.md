@@ -6,7 +6,7 @@
    - Define the columns, data types, and constraints for each table.
    - Document the schema and relationships.
 
-2. **Create Tables and Define Relationships in Supabase**
+2. [Done] **Create Tables and Define Relationships in Supabase**
    - Log in to the Supabase dashboard.
    - Create a new project or navigate to an existing one.
    - Use the dashboard to create tables based on the designed schema.
