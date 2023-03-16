@@ -12,21 +12,26 @@ This document outlines the steps to develop the backend functionalities for the 
 
 ## 3. Backend Routes
 
-1. Create or update the following API routes:
-   1. `GenerateUserStories`
-   2. `GenerateTests`
-   3. `GenerateCode`
-   4. `GetRecommendedAppComponents`
-   5. `GenerateTree`
-   6. `SearchEmbeddings`
+1. Create or update the following API routes for CRUD operations:
+   1. `UserStories`
+   2. `Tests`
+   3. `Code`
+   4. `RecommendedAppComponents`
+   5. `Tree`
+   6. `UpdateComponent`
+   7. `SearchEmbeddings`
 
-### 3.1 GenerateUserStories
+### 3.1 UserStories
 
-1. Implement the `GenerateUserStories` API route.
-   1. Accept the appComponent description and additional context as input.
-   2. Prepare the context for ChatGPT API request.
-   3. Make a request to ChatGPT API.
-   4. Verify and return the generated user stories.
+1. Implement the `UserStories` API route.
+   1. GET: Retrieve the user stories for the given appComponent.
+   2. POST: Create a new user story for the appComponent.
+      1. Accept the appComponent description and additional context as input.
+      2. Prepare the context for ChatGPT API request.
+      3. Make a request to ChatGPT API.
+      4. Verify and insert the generated user story into Supabase.
+   3. PUT: Update an existing user story for the appComponent.
+   4. DELETE: Delete a user story for the appComponent.
 
 ... (repeat steps for other API routes)
 
@@ -41,7 +46,7 @@ This document outlines the steps to develop the backend functionalities for the 
 
 1. Optimize API performance and monitor for issues.
 
-## Example Pseudocode for GenerateUserStories API Endpoint
+## Example Pseudocode for POST UserStories API Endpoint
 
 ```javascript
 import { supabase } from '../../utils/initSupabase';
@@ -75,18 +80,27 @@ async function handler(req, res) {
   // Call ChatGPT API
   const gptResponse = await chatGPT.generateCompletion(truncatedContext, prompt);
 
-  // Verify generated user stories
-  const userStories = verifyGeneratedUserStories(gptResponse);
+  // Verify generated user story
+  const userStory = verifyGeneratedUserStory(gptResponse);
 
-  // Insert generated user stories into Supabase
-  const updatedAppComponent = await supabase
-    .from('appComponents')
-    .update({ user_stories: userStories })
-    .eq('id', appComponent.id)
-    .single();
+    // Insert generated user story into Supabase
+  const newUserStory = {
+    app_component_id: appComponent.id,
+    content: userStory,
+    created_at: new Date(),
+  };
 
-  // Return updated appComponent
-  res.status(200).json(updatedAppComponent);
+  const { data, error } = await supabase
+    .from('userStories')
+    .insert(newUserStory);
+
+  // Check for errors while inserting the user story
+  if (error) {
+    return res.status(500).json({ error: 'Error inserting user story' });
+  }
+
+  // Return the newly created user story
+  res.status(201).json(data);
 }
 
 export default handler;
