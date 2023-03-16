@@ -25,7 +25,7 @@
       - Implement CRUD operations for each table in the database.
       - Implement real-time updates using Supabase's real-time capabilities.
 
-   4.2. **Serverless Functions with Next.js API Routes**
+   4.2. **[[API with Next.js API Routes]]**
       - Identify server-side logic that requires custom API routes.
       - Create Next.js API routes for each identified function.
       - Implement the logic within each API route.
