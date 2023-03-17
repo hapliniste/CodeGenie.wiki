@@ -47,3 +47,8 @@ When generating content, we have multiple option to run our generation:
 - radio : use context
 - radio : use workspace (only in VScode plugin)
 - edit / regenerate
+
+
+The ideal time to get the reference would be at the creation of the appComponent, but we'll see if it's possible. If the imports are only available after the first code generation, it's not good enough. 
+
+One way to infer the needed references would be to use [[semantic search]] to search based on the prompt we gave or was generated, or from the usage of this appComponent in it's parent (advanced).
