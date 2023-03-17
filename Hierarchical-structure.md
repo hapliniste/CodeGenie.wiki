@@ -32,3 +32,18 @@ If we take the example of a UI element deeply nested (a comment response input -
 
 
 This page need to be updated but serve as a reminder of the initial ideas on the subject 
+
+
+## GPT4 implementation
+
+The project is structured as a tree, and appComponents are possibly just folder where we store the description, user stories, tests and code. All these can be referenced by their path relative to the root. 
+
+We make a GPT prompt that will, for a given code file, return what import are done (we need to use GPT because static rules will not work with all languages); it then give them as JSON and we just have to call Supabase to get the corresponding code files.
+
+This way, it's also easier to work with the generateStructure.js output (a tree of the current file structure).
+
+When generating content, we have multiple option to run our generation:
+- GPT version to use
+- radio : use context
+- radio : use workspace (only in VScode plugin)
+- edit / regenerate
