@@ -46,6 +46,7 @@ When generating content, we have multiple option to run our generation:
 - GPT version to use
 - radio : use context
 - radio : use workspace (only in VScode plugin)
+- radio : use tech stack - no, yes, with version
 - edit / regenerate
 
 
