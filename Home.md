@@ -9,3 +9,5 @@ Go take a look at the [[design document]]!
 The development process is detailed in the [[Active development]] page.
 
 The [[documentation]] details all elements of the built application.
+
+Here's the [Trello board](https://trello.com/b/YSwBViPy/codegenie)
