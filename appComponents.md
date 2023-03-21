@@ -1,3 +1,20 @@
+```
+ _______________________________
+|                               |
+|          AppComponent         |
+|_______________________________|
+| 📝 |                           |
+|----|  Description:            |
+| 📚 |  This is the description  |
+|----|  of the appComponent. It  |
+| 🧪 |  provides information on  |
+|----|  its purpose and usage.   |
+| 💻 |                           |
+|----|___________________________|
+```
+
+
+
 1. **Create the AppComponent component**: Create a new React component called `AppComponent` that will display the information you want, such as the name, description, and files:
 
    ```
