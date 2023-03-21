@@ -4,6 +4,8 @@
 
 The `/project` page displays project information and provides an interface for managing and navigating the [[appComponents]] hierarchy within a project.
 
+The page will display the project information at the top and have a node hierarchy of appComponents in the content area. Each appComponent has a parent (either null or the id of the parent component), which is used to create fluid links between the appComponents placed in a tree structure.
+
 ### Features
 
 1. **Breadcrumbs**: Helps users navigate through the project hierarchy and understand their current location within the appComponents structure.
