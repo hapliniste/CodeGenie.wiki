@@ -2,7 +2,7 @@
 
 ### Overview
 
-The `/project` page displays project information and provides an interface for managing and navigating the appComponents hierarchy within a project.
+The `/project` page displays project information and provides an interface for managing and navigating the [[appComponents]] hierarchy within a project.
 
 ### Features
 
