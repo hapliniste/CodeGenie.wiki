@@ -1,5 +1,3 @@
-Here's the markdown version of the previous response:
-
 1. **Create the AppComponent component**: Create a new React component called `AppComponent` that will display the information you want, such as the name, description, and files:
 
    ```
