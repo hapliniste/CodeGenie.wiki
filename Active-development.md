@@ -15,7 +15,7 @@ Go to [[Global tasks GPT4]] for the updated document.
   * 🔴tests
   * 🔴code
 
-* 🔴Créer la table description
+* 🟢Créer la table description
 * 🔴Mettre l'interface de génération de fichiers
 * 🔴Faire la génération de fichier réelle
 
