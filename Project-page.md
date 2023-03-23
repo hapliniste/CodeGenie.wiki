@@ -8,14 +8,9 @@ The page will display the project information at the top and have a node hierarc
 
 ### Features
 
-1. **Breadcrumbs**: Helps users navigate through the project hierarchy and understand their current location within the appComponents structure.
-2. **Collapsible Tree**: Displays the appComponents hierarchy in an expandable and collapsible tree view.
-3. **Drag and Drop**: Allows users to reorganize the appComponents hierarchy by dragging and dropping nodes.
-4. **Context Menu**: Provides quick access to actions such as editing, deleting, adding child components, or viewing details for appComponents.
-5. **Search and Filter**: Enables users to quickly find appComponents by name, description, or other properties and apply filters to display specific types of appComponents.
-6. **Visual Indicators**: Uses icons, colors, or labels to distinguish different types of appComponents or represent their status.
-7. **Summary Information**: Displays an overview of each appComponent's complexity or progress, including the number of child components, associated user stories, test cases, or code snippets.
-8. **Preview Pane**: Shows the details of a selected appComponent, such as its description, content, and related user stories, test cases, or code snippets, allowing users to review and edit the appComponent without leaving the `/project` page.
+1. **Collapsible Tree**: Displays the appComponents hierarchy in an expandable and collapsible tree view.
+2. **Search and Filter**: Enables users to quickly find appComponents by name, description, or other properties and apply filters to display specific appComponents.
+3. **Visual Indicators**: Uses icons, colors, or labels to show appComponent's status (incomplete, tests pass, tests fail)
 
 ### Layout
 
