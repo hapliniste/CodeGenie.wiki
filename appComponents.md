@@ -1,8 +1,32 @@
+# AppComponent
+
+## Overview
+
+`AppComponent` represents a single application component within a project. It serves as a building block for organizing and structuring the project's elements. Each `AppComponent` has a name, a set of associated files (description, user story, test case, and code), and a reference to its parent component.
+
+## Features
+
+1. **Name**: A short, descriptive name that identifies the app component and its purpose within the project.
+2. **Associated Files**: Each app component contains four associated files: description, user story, test case, and code. These files provide context, requirements, and implementation details for the app component.
+3. **Parent Reference**: App components reference their parent component, allowing for the creation of a tree structure that represents the project's organization.
+4. **Context Files**: A horizontal list of icons representing files from other app components (mainly the parent component, but also others). These files are toggleable on click and offer a right-click menu with functions to manage their size (summarize, keep public methods, keep comments, etc.).
+5. **File Preview**: Clicking on a file icon in the app component will open its content in a separate pane for easy viewing and editing.
+
+## Layout
+
+- The app component's name is displayed at the top
+- Below the name, a horizontal list of "context files" serves as a reference for the generation of the app component files
+- App component files are displayed as a horizontal grid with four icons (description, user story, test case, and code) on the left. Clicking an icon opens the corresponding file content in the right pane
+- By default, the "description" file content is displayed in the right pane when the app component is first loaded
+
+## ASCII Design
 ```
  _______________________________
 |                               |
 |          AppComponent         |
 |_______________________________|
+| Context Files: 📚 🧪 💻 📝      |
+|                               |
 | 📝 |                           |
 |----|  Description:            |
 | 📚 |  This is the description  |
@@ -12,87 +36,3 @@
 | 💻 |                           |
 |----|___________________________|
 ```
-
-
-
-1. **Create the AppComponent component**: Create a new React component called `AppComponent` that will display the information you want, such as the name, description, and files:
-
-   ```
-   import React from 'react';
-
-   const AppComponent = ({ node }) => {
-     return (
-       <div>
-         <h3>{node.title}</h3>
-         <p>{node.description}</p>
-         {node.files.map((file, index) => (
-           <div key={index}>
-             <span>{file.name}</span>
-           </div>
-         ))}
-       </div>
-     );
-   };
-
-   export default AppComponent;
-   ```
-
-2. **Create a custom node type**: Define a custom node type for the `AppComponent`:
-
-   ```
-   import AppComponent from './AppComponent';
-
-   const appComponentType = 'appComponent';
-
-   const nodeTypes = {
-     [appComponentType]: {
-       typeText: 'AppComponent',
-       shapeId: '#appComponent',
-       render: (node) => <AppComponent node={node} />,
-     },
-   };
-   ```
-
-   Here, the `render` property of the custom node type is a function that receives the node data and returns the `AppComponent` React component with the required props.
-
-3. **Update the graph data**: Add a new node with the custom type to the graph data:
-
-   ```
-   const graph = {
-     nodes: [
-       {
-         id: '1',
-         type: appComponentType,
-         title: 'Node 1',
-         description: 'Description of Node 1',
-         files: [
-           { name: 'File 1' },
-           { name: 'File 2' },
-           { name: 'File 3' },
-           { name: 'File 4' },
-         ],
-         x: 0,
-         y: 0,
-       },
-       // Other nodes...
-     ],
-     edges: [
-       // Your edges...
-     ],
-   };
-   ```
-
-4. **Add the custom node type to the Graph component**: Pass the updated `nodeTypes` object to the `Graph` component:
-
-   ```
-   <Graph
-     nodeKey={NODE_KEY}
-     nodes={graph.nodes}
-     edges={graph.edges}
-     nodeTypes={nodeTypes}
-     edgeTypes={edgeTypes}
-     // Other props...
-   />
-   ```
-
-Now, the `Graph` component should render the custom `AppComponent` React component for nodes with the `appComponent` type.
