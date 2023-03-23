@@ -1,108 +1,90 @@
-# Design document for the app "CodeGenie"
+# Design Document for CodeGenie
 
-## Introduction:
+## Introduction
 
-It is an app that allow users to design full apps using GPT. The process still involve the user; it's more of a tool that help devs go on the right path while still generating and improving code.
+CodeGenie is an app that assists developers in designing and creating full applications using GPT. The app streamlines the development process by providing a guided workflow that incorporates user input and code generation. CodeGenie aims to be a powerful tool that helps developers stay on the right path while generating and improving code.
 
+## Workflow
 
-## Workflow:
+1. Users log in and create a new app.
+2. CodeGenie collects necessary information to build the app and requests clarifications if needed.
+3. Apps are structured based on an AppComponent tree, with each AppComponent containing a description, user stories, tests, and code.
+4. App components can be created manually or recommended by CodeGenie.
+5. Users can generate or manually write descriptions for app components.
+6. Based on the descriptions, user stories are generated, followed by tests based on user stories, and code based on tests.
+7. Users can edit any file from an app component and request new generation for dependent files.
+8. Tests are run, and if they do not pass, CodeGenie provides code corrections for the app components.
 
-The user can create a new project and enter a name, choose a tech stack. He then is asked what the app is about.
-CodeGenie generate a detailed explanation of the project and suggest some more things that could be interesting given the app goal.
-The user can then validate the initial concept for the app and CodeGenie will generate a design document and save it at the rootof the project as *PROJECTNAME.md*.
+## Architecture
 
-At any time, the user can go back to a file (like *PROJECTNAME.md*), select part of the file and ask CodeGenie to modify it (following a prompt).
+The app will be developed using TypeScript, Next.js, Supabase, Styled Components, and Jest. The backend will use Next.js API routes to handle requests such as document generation and enforce usage limits for free users.
 
-The user will then specify usecases that will be used to generate unit tests.
-For each usecase, CodeGenie will generate a unit test.
-The user can then modify the unit test and validate it.
+### [[Frontend]]
 
-For each unit test, CodeGenie will generate code and check that they pass the corresponding unit test.
-The user can modify the code and validate it.
+The frontend will use Next.js, React, and Styled Components for a modern, responsive user interface. It will allow users to log in, create new apps, and manage their app components. The frontend will also integrate GPT in several ways, such as generating AppComponent definitions, generating tests and code for components, and providing a "Quick Help" chatbot powered by chatGPT or prompted GPT-3.
 
-The app components (unit tests with the corresponding code) will be arranged hierarchically.
-More on this will be pu in the [[Hierarchical structure]] page.
-This will allow to optimize the context window for GPT; the children components will see have the parent as context when running code generation and inversely.
+### [[Backend]]
 
-All this generation of files is based on [[Prompts]].
+The backend will use Next.js API routes to handle requests and manage user accounts, app creation, and document generation. It will also enforce usage limits for free users. The backend will be developed using Node.js, Express, Socket.IO, and Supabase as the database.
 
-## What it provides
+### [[Database]]
 
-CodeGenie will provide tools to conceptualise and code our apps.
-It's separated in 2 user-facing products: The web frontend and the VSCode extension.
+Supabase will be used as the backend database, with PostgreSQL as the underlying database technology. The database will store user accounts, app components, and other relevant data.
 
-### [[Web frontend]]
+### [[Infrastructure]]
 
-It is used to create new projects and be guided in how to implement them. This is the main tool used by end users and everything can be done in it (project management, conceptualisation, code, refactor).
-GPT is integrated in it in 3 ways:
+The app will initially be hosted on Vercel and Supabase. Once it reaches production, it will be moved to a custom Docker container and a dedicated Supabase instance.
 
-App component definition : use GPT to expand on a short concept and give recommendations. It can summarize as well. It can also create user stories.
+## Features
 
-Code generation for a component: use Codex to create tests and code for the given component
+### [[Authentication]]
 
-Quick help: It is a chat available site-wide that rely on chatGPT (or prompted GPT3 if chatGPT is not available as API)
+Users will be able to log in and manage their apps using authentication features provided by Supabase.
 
-### VSCode extension
+### [[App Creation]]
 
-It is used as an easy and accessible way to work on our code. It uses as context the currently opened files and the project files tree.
-It should be able to understand what files are relative to what "App component" so it can access their descriptions and such.
+CodeGenie will guide users through the process of creating a new app by collecting necessary information and providing recommendations based on the app's goal. Users can choose a tech stack and provide a brief description of the app, after which CodeGenie generates a detailed explanation and suggests additional features.
 
-It will be used a bit like a Github Copilot, as an easy way to create, edit and improve the code, but would be better because it has the context of the currently opened files.
+### [[AppComponent Tree]]
 
-It will also be possible to ask question using the console output as context; it can then return console commands (formatted in a JSON maybe) and the user can one-clic run them in the console. This could also be run on the press of a button to correct errors easily.
+Apps will be structured based on an AppComponent tree, with each component containing a description, user stories, tests, and code. The hierarchical structure allows for optimized context windows for GPT, enabling better code generation and understanding of the project.
 
-It also has access to the "Quick help" chatbot.
+### [[Code Generation]]
 
-It will likely be the entry point for many users that will want a no friction dev assistant. It will be important to try to convert them later so they give a try to the full web interface.
+CodeGenie will generate user stories, tests, and code based on the AppComponent descriptions. Users can edit any file from an app component and request new generation for dependent files.
 
-### API
+### [[Test Execution and Correction]]
 
-The above sections use mostly the same APIs, they just manage the context differently and have a different UI.
-The API available can be summarized as:
+CodeGenie will run tests and provide code corrections for app components if the tests do not pass. This helps developers ensure that their code meets the requirements and is bug-free.
 
-OLD : 
-```
-* textUnpack (expand and complete a component definition)
-* textPack (summarize a component definition)
-* textAsk (ask any question about a component definition)
-* textMakeUserStories (directly prompted in the right way)
-* codeMakeTests (use the user stories to create tests)
-* codeMake (transform component definition to code using the tests as a reference)
-* textChat (chat freely and ask anything)
-```
+### [[VSCode Extension]]
 
-LATEST : 
-```
-* USER STORIES GENERATION
-* TESTS CASES GENERATION
-* TESTS CODE GENERATION
-* CODE GENERATION
-* SEARCH EMBEDDINGS
-```
-All the generation endpoint will also have a "re-generation" / update mode when we give them the end content (like giving the code when generating code) and will update it with regard to the new US, test,...
+A VSCode extension will be developed to integrate CodeGenie directly into the IDE, providing a seamless development experience for users. The extension will allow users to work with the file structure, see opened files, open and add new files, and run console commands directly inside VSCode. It will also have access to the "Quick Help" chatbot.
 
-These are just guidelines for now.
-
-
-## Tech stack:
-
-CodeGenie will be written with clean and modern best practices. It will follow TDD and an agile development.
+## Tech Stack
 
 ### Frontend:
 
-It will use React, Nextjs, Styled-components with a modern flat design and many animated transitions, Socket.IO and Supabase real-time updates for real-time updates across team projects.
-
-### VSCode Extension:
-CodeGenie will also have a VSCode extension to integrate it directly into the IDE. This will allow it to see and interact with the file structure, see opened files, open and add new files, and run console commands directly inside VSCode.
+- Next.js: A modern React framework for building performant web applications.
+- React: A popular library for building user interfaces.
+- Styled Components: A CSS-in-JS library for styling React components.
+- Jest: A JavaScript testing framework.
 
 ### Backend:
 
-It will be a Nodejs, Express, Socket.IO and Supabase as a database
+- Next.js API Routes: Provides serverless functions for handling backend requests.
+- Supabase: A backend-as-a-service platform that provides a real-time PostgreSQL database, authentication, and more.
 
 ### Database:
 
-It will be a PostGreSQL database via Supabase.
+- PostgreSQL: A powerful, enterprise-class open-source database system.
 
 ### Infrastructure:
 
-The app will first be hosted on Vercel and Supabase, but once it hit production it will be moved to a custom docker container and a dedicated Supabase instance.
+- Vercel: A platform for hosting frontend applications and serverless functions.
+- Supabase: A backend-as-a-service platform that can host dedicated instances for production deployments.
+- Docker: A containerization platform for deploying and managing applications.
+
+## Summary
+
+CodeGenie is a powerful app development assistant that utilizes GPT to streamline the development process. The app guides users through the creation of new projects, generates and improves code, and helps developers stay on track. With a strong tech stack featuring TypeScript, Next.js, Supabase, Styled Components, and Jest, CodeGenie aims to become an indispensable tool for developers.
